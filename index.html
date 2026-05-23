@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akáshicos: Biblioteca Espiritual — Amanda Avalon</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bege:#eee7df; --bege-claro:#f5f0ea; --preto:#2b2c29;
+      --azul:#2b2c29; --azul-mar:#3a3830; --azul-claro:#8a7c6e;
+      --roxo:#3a3830; --roxo-claro:#6b5f52; --rosa:#c4b5a5; --rosa-claro:#ddd0c4;
+      --prata:#c9bfb4; --prata-claro:#e8e0d8;
+      /* PALETA SECUNDÁRIA — laranja e amarelo pastéis */
+      --laranja:#c9845a; --laranja-claro:#d9a07a; --amarelo:#c9aa72; --amarelo-claro:#e0c99a;
+      --fn-heavy:'Object Sans','DM Sans',sans-serif;
+      --fn-serif:'DM Serif Display',Georgia,serif;
+      --fn-corpo:'Times New Roman',Times,serif;
+    }
+    html,body{max-width:100%;overflow-x:hidden;}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bege-claro);color:var(--preto);font-family:var(--fn-corpo);line-height:1.7;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.022;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+    /* ─── BOTÕES ─── */
+    .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--fn-heavy);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:14px 32px;border-radius:100px;border:none;cursor:pointer;transition:all .25s ease;white-space:nowrap;}
+    .btn-grad{background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;}
+    .btn-grad:hover{transform:translateY(-2px);filter:brightness(1.1);}
+    .btn-outline-bege{background:transparent;border:1px solid rgba(238,231,223,.3);color:var(--bege);}
+    .btn-outline-bege:hover{background:rgba(238,231,223,.07);}
+
+    /* ─── BARRA FLUTUANTE ─── */
+    .barra{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:var(--preto);border-radius:100px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:20px;box-shadow:0 8px 40px rgba(0,0,0,.45);border:1px solid rgba(238,231,223,.07);white-space:nowrap;}
+
+    /* ─── HEADER ─── */
+    .hdr{background:var(--preto);padding:14px 6vw;display:flex;align-items:center;justify-content:flex-start;border-bottom:1px solid rgba(238,231,223,.06);overflow:hidden;}
+
+    /* ─── HERO ─── */
+    .hero{background:var(--preto);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 6vw 100px;gap:60px;position:relative;overflow:hidden;}
+    .hero-grade{position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:linear-gradient(var(--bege) 1px,transparent 1px),linear-gradient(90deg,var(--bege) 1px,transparent 1px);background-size:72px 72px;}
+    .glow1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(180,120,80,.12) 0%,transparent 70%);top:-120px;right:-80px;pointer-events:none;}
+    .glow2{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(190,160,100,.08) 0%,transparent 70%);bottom:-40px;left:-80px;pointer-events:none;}
+
+    .hero-c{position:relative;z-index:2;}
+    .hero-h1{font-family:var(--fn-heavy);font-weight:900;font-size:clamp(2rem,2.8vw,2.6rem);text-transform:none;letter-spacing:-.01em;line-height:1.15;color:var(--bege);margin-bottom:20px;}
+    .hero-h2{font-family:var(--fn-heavy);font-weight:300;font-size:clamp(1.1rem,1.4vw,1.3rem);color:rgba(238,231,223,.55);line-height:1.5;}
+
+    /* TICKET */
+    .ticket{position:relative;z-index:2;display:flex;flex-direction:row;background:var(--bege);border-radius:14px;overflow:hidden;max-width:480px;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease;cursor:pointer;}
+    .ticket:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.45);}
+    .ticket-img{width:130px;flex-shrink:0;overflow:hidden;position:relative;}
+    .ticket-img img{width:100%;height:100%;object-fit:cover;display:block;}
+    .ticket-img-bg{width:100%;height:100%;background:linear-gradient(160deg,#2b2c29 0%,#3a3020 100%);display:flex;align-items:center;justify-content:center;font-family:var(--fn-serif);font-style:italic;font-size:.75rem;color:rgba(238,231,223,.3);text-align:center;padding:12px;line-height:1.4;}
+    .ticket-vsep{width:1px;background:rgba(43,44,41,.1);position:relative;flex-shrink:0;}
+    .ticket-vsep::before,.ticket-vsep::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:var(--preto);left:50%;transform:translateX(-50%);}
+    .ticket-vsep::before{top:-8px;}
+    .ticket-vsep::after{bottom:-8px;}
+    .ticket-body{padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;min-width:0;}
+    .ticket-escola{font-family:var(--fn-heavy);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(43,44,41,.38);margin-bottom:4px;}
+    .ticket-nome{font-family:var(--fn-heavy);font-weight:900;font-size:.92rem;line-height:1.2;color:var(--preto);margin-bottom:10px;}
+    .ticket-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+    .ticket-tag{font-family:var(--fn-heavy);font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;color:var(--laranja);border:1px solid rgba(180,120,80,.3);padding:3px 8px;border-radius:100px;}
+    .ticket-preco{display:flex;align-items:baseline;gap:6px;padding-top:10px;border-top:1px dashed rgba(43,44,41,.12);}
+    .ticket-parc{font-family:var(--fn-heavy);font-size:.6rem;color:rgba(43,44,41,.4);}
+    .ticket-val{font-family:var(--fn-heavy);font-weight:900;font-size:.92rem;color:var(--preto);line-height:1;}
+    .ticket-barcode{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 14px;border-left:1px solid rgba(43,44,41,.08);flex-shrink:0;gap:6px;}
+    .ticket-barcode svg{opacity:.25;}
+
+    /* card direito hero */
+    .hero-card{position:relative;z-index:2;background:rgba(238,231,223,.04);border:1px solid rgba(238,231,223,.09);border-radius:24px;padding:40px;backdrop-filter:blur(12px);overflow:hidden;}
+    .hero-card::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(180,120,80,.18);}
+    .hero-card::after{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;border:1px solid rgba(190,160,100,.12);}
+    .hc-code{font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.2em;color:rgba(238,231,223,.18);text-transform:uppercase;margin-bottom:18px;}
+    .hc-nome{font-family:var(--fn-heavy);font-weight:900;font-size:1rem;text-transform:uppercase;letter-spacing:.07em;color:var(--bege);margin-bottom:4px;}
+    .hc-tipo{font-family:var(--fn-heavy);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-claro);margin-bottom:28px;}
+    .hc-div{height:1px;background:rgba(238,231,223,.07);margin-bottom:24px;}
+    .hc-infos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+    .hc-item label{display:block;font-family:var(--fn-heavy);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,231,223,.28);margin-bottom:4px;}
+    .hc-item span{font-family:var(--fn-heavy);font-size:.82rem;font-weight:500;color:var(--bege);}
+    .hc-preco{border-top:1px solid rgba(238,231,223,.07);padding-top:24px;text-align:center;}
+    .p-de{font-family:var(--fn-heavy);font-size:.72rem;color:rgba(238,231,223,.28);text-decoration:line-through;margin-bottom:4px;}
+    .p-parc{font-family:var(--fn-heavy);font-size:.68rem;color:rgba(238,231,223,.38);margin-bottom:6px;}
+    .p-val{font-family:var(--fn-heavy);font-weight:900;font-size:2.8rem;color:var(--bege);line-height:1;margin-bottom:22px;}
+
+    /* ─── DIFERENCIAIS ─── */
+    .difs{background:var(--bege-claro);padding:50px 6vw 28px;text-align:center;}
+    .difs-titulo{font-family:var(--fn-serif);font-style:italic;font-weight:700;font-size:2.3rem;color:var(--preto);line-height:1.1;display:block;}
+    .difs-sub{font-family:var(--fn-heavy);font-weight:700;font-size:clamp(.8rem,2.4vw,1.7rem);color:var(--preto);display:block;margin-bottom:48px;letter-spacing:-.01em;line-height:1.1;}
+    .difs-cards{display:flex;gap:16px;flex-wrap:nowrap;justify-content:center;}
+    .dif{background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;font-family:var(--fn-heavy);font-size:1.1rem;font-weight:700;padding:20px 28px;border-radius:20px;flex:1;min-width:0;text-align:center;line-height:1.4;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .dif-estrela{opacity:.7;font-size:.8rem;}
+    .difs-divisor{margin-top:56px;display:flex;align-items:center;justify-content:center;}
+    .difs-linha{flex:1;height:1px;background:rgba(43,44,41,.1);}
+    .difs-estrela-centro{font-size:1.2rem;color:var(--laranja);padding:0 16px;opacity:.5;}
+
+    /* ─── PROBLEMA / SOLUÇÃO ─── */
+    .ps{background:var(--bege-claro);padding:36px 20vw 60px;}
+    .ps-duas-caixas{display:flex;flex-direction:row;align-items:stretch;gap:0;}
+    .ps-caixa-bloco{border-radius:20px;padding:36px 32px;flex:1;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden;}
+    .ps-lado-esq{background:linear-gradient(135deg,#2b2c29 0%,#2b2c29 100%);}
+    .ps-lado-dir{background:linear-gradient(135deg,#2b2c29 0%,#3a3830 100%);}
+    .ps-seta{width:48px;height:48px;flex-shrink:0;align-self:center;background:var(--bege-claro);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:rgba(43,44,41,.5);margin:0 -24px;position:relative;z-index:2;}
+
+    /* pills de seção */
+    .s-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--fn-heavy);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:18px;}
+    .s-pill.roxo{background:rgba(180,120,80,.12);color:var(--laranja);border:1px solid rgba(180,120,80,.2);}
+    .s-pill.rosa{background:rgba(190,160,100,.1);color:var(--amarelo-claro);border:1px solid rgba(190,160,100,.2);}
+
+    .ps-tag{font-family:var(--fn-heavy);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:100px;display:inline-block;margin-bottom:8px;}
+    .ps-tag.problema{background:rgba(180,120,80,.15);color:var(--laranja-claro);border:1px solid rgba(180,120,80,.25);}
+    .ps-tag.solucao{background:rgba(190,160,100,.12);color:var(--amarelo);border:1px solid rgba(190,160,100,.2);}
+    .ps-frase-grande{font-family:var(--fn-heavy);font-weight:900;font-size:clamp(1.4rem,2.2vw,2rem);color:var(--bege);line-height:1.2;letter-spacing:-.01em;}
+    .destaque{color:var(--laranja-claro);}
+    .destaque-verde{color:var(--amarelo);}
+
+    /* ─── CARDS CONTEÚDO ─── */
+    .conteudo{background:var(--bege-claro);padding:80px 6vw;}
+    .conteudo-topo{text-align:center;margin-bottom:56px;}
+    .conteudo-titulo{font-family:var(--fn-heavy);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--preto);letter-spacing:-.02em;line-height:1.05;}
+    .conteudo-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1200px;margin:0 auto;}
+    .cc{background:#fff;border:1px solid rgba(43,44,41,.07);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:0;}
+    .cc-visual{flex-shrink:0;aspect-ratio:4/3;position:relative;overflow:hidden;width:100%;}
+    .cc-visual-bg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+    .cc-corpo{padding:16px 18px 0;flex:1;}
+    .cc-titulo{font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--preto);margin-bottom:8px;line-height:1.2;}
+    .cc-desc{font-family:var(--fn-heavy);font-weight:400;font-size:.82rem;color:rgba(43,44,41,.6);line-height:1.6;}
+    .cc-badge-wrap{padding:14px 18px 18px;flex-shrink:0;}
+    .cc-badge{display:inline-block;font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;padding:6px 14px;border-radius:100px;white-space:nowrap;}
+
+    /* ─── NA PRÁTICA ─── */
+    .pratica{background:var(--preto);padding:0;}
+    .pratica-topo{padding:80px 6vw 48px;position:relative;z-index:2;}
+    .pratica-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--fn-heavy);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amarelo-claro);border:1px solid rgba(190,160,100,.3);padding:6px 16px;border-radius:100px;margin-bottom:20px;}
+    .pratica-titulo{font-family:var(--fn-serif);font-style:italic;font-weight:700;font-size:2.3rem;color:var(--bege);line-height:1.1;}
+    .pratica-grade{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative;z-index:2;padding:0 6vw 80px;}
+    .pratica-item{background:rgba(238,231,223,.04);border:1px solid rgba(238,231,223,.07);padding:40px 44px;transition:background .3s ease;}
+    .pratica-item:hover{background:rgba(238,231,223,.08);}
+    .pratica-num{font-family:var(--fn-heavy);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--laranja);margin-bottom:16px;display:block;}
+    .pratica-item-titulo{font-family:var(--fn-heavy);font-weight:900;font-size:clamp(1.5rem,2.5vw,2.2rem);color:var(--bege);line-height:1.1;letter-spacing:-.01em;margin-bottom:16px;}
+    .pratica-item-titulo span{color:var(--amarelo-claro);}
+    .pratica-item-desc{font-family:var(--fn-heavy);font-weight:400;font-size:15px;color:rgba(238,231,223,.55);line-height:1.65;}
+
+    /* ─── MÓDULOS ─── */
+    .aprender{background:var(--bege-claro);padding:80px 6vw;}
+    .mods{display:grid;grid-template-columns:1fr;gap:14px;max-width:800px;margin:0 auto;}
+    .mod{display:flex;gap:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(43,44,41,.07);}
+    .mod-capa{width:90px;min-width:90px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .mod-circulo{width:52px;height:52px;border-radius:50%;background:rgba(238,231,223,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--amarelo-claro);}
+    .mod-b{padding:22px 24px;flex:1;}
+    .mod-num{font-family:var(--fn-heavy);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja);margin-bottom:4px;}
+    .mod-h{font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--preto);margin-bottom:6px;white-space:nowrap;}
+    .mod-p{font-family:var(--fn-heavy);font-weight:400;font-size:.82rem;color:rgba(43,44,41,.55);line-height:1.6;margin-bottom:10px;}
+    .mod-badge{display:inline-block;font-family:var(--fn-heavy);font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;padding:4px 12px;border-radius:100px;}
+
+    /* ─── FAQ ─── */
+    .faq2-item{border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(43,44,41,.07);margin-bottom:8px;}
+    .faq2-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px 24px;background:transparent;border:none;cursor:pointer;font-family:var(--fn-heavy);font-weight:500;font-size:.95rem;color:var(--preto);text-align:left;gap:16px;}
+    .faq2-btn:hover{background:rgba(43,44,41,.02);}
+    .faq2-seta{font-size:1rem;color:rgba(43,44,41,.3);transition:transform .3s;flex-shrink:0;}
+    .faq2-btn.open .faq2-seta{transform:rotate(180deg);}
+    .faq2-resp{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s;font-family:var(--fn-heavy);font-weight:400;font-size:.88rem;color:rgba(43,44,41,.6);line-height:1.7;padding:0 24px;}
+    .faq2-btn.open + .faq2-resp{max-height:300px;padding:0 24px 24px;}
+
+    /* ─── RESPONSIVO ─── */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;padding-top:80px;min-height:auto;}
+      .ps{padding:24px 5vw 40px;}
+      .mods{grid-template-columns:1fr;}
+      .barra{width:calc(100% - 32px);}
+    }
+    @media(max-width:600px){
+      .hero-h1{font-size:clamp(1.8rem,6vw,2.4rem);}
+      .hero-h2{font-size:1rem;}
+      .ticket{max-width:100%;}
+      .pq-frases-wrap{max-width:100% !important;}
+      .ticket-img{width:90px;}
+      .difs{padding:28px 3vw 16px;}
+      .difs-cards{gap:8px;}
+      .dif{padding:16px 12px;font-size:.82rem;border-radius:14px;}
+      .ps-duas-caixas{flex-direction:column;gap:0;}
+      .ps-seta{margin:-24px auto;width:40px;height:40px;font-size:.9rem;transform:rotate(90deg);}
+      .conteudo-cards{grid-template-columns:1fr;gap:12px;justify-content:center;}
+      .cc{max-width:280px;margin:0 auto;}
+      .pratica-grade{grid-template-columns:1fr 1fr;padding:0 5vw 48px;}
+      .pratica-item{padding:24px 20px;}
+      .pratica-item-titulo{font-size:clamp(.9rem,3vw,1.2rem);}
+      .pratica-item-desc{font-size:12px;}
+      .prova-numero{font-size:2rem !important;}
+      .prova-label{font-size:.45rem !important;}
+      .faq-layout{grid-template-columns:1fr !important;}
+      .faq-card-contato{width:100% !important;aspect-ratio:auto !important;min-height:180px;}
+      .fac-grid{grid-template-columns:1fr !important;gap:20px !important;}
+      .fac-foto{width:100% !important;height:280px !important;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA FLUTUANTE -->
+  <div class="barra">
+    <a class="btn btn-grad" href="https://pay.hotmart.com/C105912432D" target="_blank">Garantir meu ingresso</a>
+  </div>
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <span style="font-family:var(--fn-heavy);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,231,223,.28);">Escola Travessias · Amanda Avalon</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grade"></div>
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+
+    <div class="hero-c">
+      <h1 class="hero-h1">Você sabe o que são os Registros Akáshicos. Mas sabe de onde eles realmente vieram?</h1>
+      <p class="hero-h2">Este curso percorre a história real do conceito e da prática — do sânscrito ao New Age — para que você nunca mais caia em lorota jovem mística.</p>
+    </div>
+
+    <!-- TICKET -->
+    <a class="ticket" href="https://pay.hotmart.com/C105912432D" target="_blank">
+      <div class="ticket-img">
+        <div class="ticket-img-bg">Akáshicos<br>Biblioteca<br>Espiritual</div>
+      </div>
+      <div class="ticket-vsep"></div>
+      <div class="ticket-body">
+        <div>
+          <p class="ticket-escola">Escola Travessias · Amanda Avalon</p>
+          <p class="ticket-nome">Akáshicos: Biblioteca Espiritual</p>
+          <div class="ticket-tags">
+            <span class="ticket-tag">Curso online</span>
+            <span class="ticket-tag">Pesquisa Histórica</span>
+            <span class="ticket-tag">Ocultismo</span>
+            <span class="ticket-tag">2h de Aula</span>
+            <span class="ticket-tag">Material de Apoio</span>
+          </div>
+        </div>
+        <div class="ticket-preco">
+          <span class="ticket-val">12x de R$10,33</span>
+        </div>
+      </div>
+      <div class="ticket-barcode">
+        <svg width="18" height="60" viewBox="0 0 18 60" fill="var(--preto)">
+          <rect x="0" y="0" width="2" height="60"/>
+          <rect x="4" y="0" width="1" height="60"/>
+          <rect x="7" y="0" width="3" height="60"/>
+          <rect x="12" y="0" width="1" height="60"/>
+          <rect x="15" y="0" width="2" height="60"/>
+        </svg>
+        <span style="font-family:var(--fn-heavy);font-weight:900;font-size:.5rem;letter-spacing:.1em;color:rgba(43,44,41,.5);text-transform:uppercase;writing-mode:vertical-rl;">INGRESSO</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <div class="difs">
+    <div style="max-width:900px;margin:0 auto;">
+      <p style="font-family:var(--fn-heavy);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--preto);margin-bottom:48px;letter-spacing:-.01em;line-height:1.3;">o conhecimento que antecede a prática é o que divide charlatão de praticante</p>
+      <div class="difs-cards">
+        <div class="dif"><span class="dif-estrela">✦</span> pesquisa com base histórica <span class="dif-estrela">✦</span></div>
+        <div class="dif"><span class="dif-estrela">✦</span> mais crítica menos estrelismo <span class="dif-estrela">✦</span></div>
+        <div class="dif"><span class="dif-estrela">✦</span> desmistificação da modinha <span class="dif-estrela">✦</span></div>
+      </div>
+      <div class="difs-divisor">
+        <div class="difs-linha"></div>
+        <span class="difs-estrela-centro">✦</span>
+        <div class="difs-linha"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEMA / SOLUÇÃO -->
+  <section class="ps">
+    <div class="ps-duas-caixas">
+      <div class="ps-caixa-bloco ps-lado-esq">
+        <span class="ps-tag problema">✦ Vocês pedem</span>
+        <h2 class="ps-frase-grande">
+          Todo mundo fala em Registros Akáshicos como um <span class="destaque">"dom celestial"</span> só para alguns, mas <span class="destaque">"ninguém explica"</span> de onde o conceito veio, quem o criou, e o que foi distorcido pelo caminho, aí você fica na <span class="destaque">"ilusão do continho de fadas místico"</span>.
+        </h2>
+      </div>
+      <div class="ps-seta">→</div>
+      <div class="ps-caixa-bloco ps-lado-dir">
+        <span class="ps-tag solucao">✦ A gente entrega</span>
+        <h2 class="ps-frase-grande">
+          Em <span class="destaque-verde">2h de aula</span> você percorre a <span class="destaque-verde">genealogia completa</span> do conceito — do Akasha védico até o New Age — com <span class="destaque-verde">referências reais</span> para você construir uma prática <span class="destaque-verde">fundamentada na verdade</span>.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO — 4 cards -->
+  <section class="conteudo">
+    <div class="conteudo-topo">
+      <div class="s-pill roxo">✦ Conteúdo</div>
+      <h2 class="conteudo-titulo">O que você vai aprender</h2>
+    </div>
+
+    <div class="conteudo-cards">
+
+      <!-- CARD 1 -->
+      <div class="cc">
+        <div class="cc-visual">
+          <svg class="cc-visual-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g1" cx="40%" cy="60%" r="70%">
+                <stop offset="0%" stop-color="#3a3020"/>
+                <stop offset="50%" stop-color="#2a2518"/>
+                <stop offset="100%" stop-color="#1a1915"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#g1)"/>
+            <circle cx="200" cy="150" r="80" stroke="rgba(180,120,80,0.2)" stroke-width="1" fill="none"/>
+            <circle cx="200" cy="150" r="55" stroke="rgba(190,160,100,0.15)" stroke-width="1" fill="none"/>
+            <line x1="200" y1="70" x2="200" y2="230" stroke="rgba(180,120,80,0.15)" stroke-width="0.8"/>
+            <line x1="120" y1="150" x2="280" y2="150" stroke="rgba(180,120,80,0.15)" stroke-width="0.8"/>
+            <circle cx="200" cy="150" r="6" fill="rgba(180,120,80,0.5)"/>
+            <circle cx="200" cy="94" r="3" fill="rgba(190,160,100,0.4)"/>
+            <circle cx="200" cy="206" r="3" fill="rgba(190,160,100,0.4)"/>
+            <text x="200" y="52" text-anchor="middle" font-family="serif" font-size="10" fill="rgba(238,231,223,0.2)" letter-spacing="3">AKASHA · VÉDICO · ORIGEM</text>
+          </svg>
+        </div>
+        <div class="cc-corpo">
+          <h3 class="cc-titulo">Akasha nas tradições védicas</h3>
+          <p class="cc-desc">O que os textos sagrados hindus realmente dizem sobre o princípio primordial do universo — antes de qualquer reinterpretação ocidental.</p>
+        </div>
+        <div class="cc-badge-wrap"><span class="cc-badge">✦ origem</span></div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="cc">
+        <div class="cc-visual">
+          <svg class="cc-visual-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g2" cx="60%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#2a2518"/>
+                <stop offset="50%" stop-color="#3a3020"/>
+                <stop offset="100%" stop-color="#1a1915"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#g2)"/>
+            <path d="M80 150 Q200 60 320 150 Q200 240 80 150Z" stroke="rgba(190,160,100,0.2)" stroke-width="1" fill="none"/>
+            <circle cx="200" cy="150" r="55" stroke="rgba(180,120,80,0.15)" stroke-width="1" fill="none"/>
+            <circle cx="200" cy="150" r="10" stroke="rgba(190,160,100,0.25)" stroke-width="1" fill="none"/>
+            <text x="200" y="28" text-anchor="middle" font-family="serif" font-size="10" fill="rgba(238,231,223,0.2)" letter-spacing="3">TEOSOFIA · SINNETT · OCIDENTE</text>
+          </svg>
+        </div>
+        <div class="cc-corpo">
+          <h3 class="cc-titulo">Da Teosofia ao New Age</h3>
+          <p class="cc-desc">Como Blavatsky, Sinnett, Leadbeater e Edgar Cayce moldaram — e às vezes distorceram — o conceito ao longo do século XIX e XX.</p>
+        </div>
+        <div class="cc-badge-wrap"><span class="cc-badge">✦ história</span></div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="cc">
+        <div class="cc-visual">
+          <svg class="cc-visual-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g3" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#3a3020"/>
+                <stop offset="50%" stop-color="#2b2c29"/>
+                <stop offset="100%" stop-color="#1a1915"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#g3)"/>
+            <circle cx="200" cy="150" r="60" stroke="rgba(180,120,80,0.2)" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
+            <circle cx="200" cy="150" r="38" stroke="rgba(180,140,90,0.15)" stroke-width="1" fill="none"/>
+            <line x1="200" y1="80" x2="200" y2="120" stroke="rgba(180,120,80,0.3)" stroke-width="1.2"/>
+            <circle cx="200" cy="75" r="5" fill="rgba(190,160,100,0.4)"/>
+            <text x="200" y="28" text-anchor="middle" font-family="serif" font-size="10" fill="rgba(238,231,223,0.2)" letter-spacing="3">CRÍTICA · MERCADO · NEW AGE</text>
+          </svg>
+        </div>
+        <div class="cc-corpo">
+          <h3 class="cc-titulo">Reducionismo e mercantilização</h3>
+          <p class="cc-desc">Por que o "passo a passo para abrir seus registros" não tem embasamento na tradição iniciática que originou o conceito.</p>
+        </div>
+        <div class="cc-badge-wrap"><span class="cc-badge">✦ crítica</span></div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="cc">
+        <div class="cc-visual">
+          <svg class="cc-visual-bg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g4" cx="50%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#3a3020"/>
+                <stop offset="40%" stop-color="#3a3830"/>
+                <stop offset="100%" stop-color="#1a1915"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#g4)"/>
+            <circle cx="200" cy="150" r="70" stroke="rgba(190,160,100,0.15)" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+            <circle cx="200" cy="150" r="45" stroke="rgba(180,120,80,0.12)" stroke-width="1" fill="none"/>
+            <circle cx="200" cy="150" r="8" stroke="rgba(190,160,100,0.35)" stroke-width="1.5" fill="none"/>
+            <text x="200" y="28" text-anchor="middle" font-family="serif" font-size="10" fill="rgba(238,231,223,0.2)" letter-spacing="3">INICIAÇÃO · FORTUNE · MOKSHA</text>
+          </svg>
+        </div>
+        <div class="cc-corpo">
+          <h3 class="cc-titulo">A prática iniciática real</h3>
+          <p class="cc-desc">O que Dion Fortune, Blavatsky e as tradições ancestrais ensinam sobre como se aproximar de Akasha de verdade.</p>
+        </div>
+        <div class="cc-badge-wrap"><span class="cc-badge">✦ fundamento</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NA PRÁTICA -->
+  <section class="pratica">
+    <div class="pratica-topo">
+      <div class="pratica-pill">✦ o que você sai fazendo</div>
+      <h2 class="pratica-titulo">Você sai sabendo:</h2>
+    </div>
+
+    <div class="pratica-grade">
+
+      <div class="pratica-item">
+        <span class="pratica-num">01</span>
+        <h3 class="pratica-item-titulo">Distinguir informação de tradição — <span>para parar de repetir o que não tem fundamento</span></h3>
+        <p class="pratica-item-desc">A maioria das pessoas que fala sobre Registros Akáshicos nunca leu uma fonte primária. Você sai do curso sabendo rastrear um conceito — da palavra sânscrita Ākāśa até os workshops de fim de semana — e identificando o que é conhecimento e o que é produto.</p>
+      </div>
+
+      <div class="pratica-item">
+        <span class="pratica-num">02</span>
+        <h3 class="pratica-item-titulo">Por que a prática sem fundamento — <span>não se sustenta</span></h3>
+        <p class="pratica-item-desc">O curso explica, com base em Blavatsky, Dion Fortune e nas tradições védicas, por que Silêncio, Estudo, Vontade e Serviço não são opcionais em qualquer senda iniciática real.</p>
+      </div>
+
+      <div class="pratica-item">
+        <span class="pratica-num">03</span>
+        <h3 class="pratica-item-titulo">Vocabulário para explicar o que pratica — <span>e por quê</span></h3>
+        <p class="pratica-item-desc">Akasha, Brahman, Cit, Moksha, Sintropia — você sai sabendo o que esses conceitos significam, de onde vêm e como se relacionam. Isso muda a qualidade da sua prática e da sua comunicação.</p>
+      </div>
+
+      <div class="pratica-item">
+        <span class="pratica-num">04</span>
+        <h3 class="pratica-item-titulo">Construir uma relação com o sagrado — <span>que é sua e não terceirizada</span></h3>
+        <p class="pratica-item-desc">O objetivo do curso não é te convencer de nada: é te dar as fontes, a linha do tempo e as perguntas certas para que você chegue às suas próprias conclusões com autonomia real.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ESTRUTURA DO CURSO -->
+  <section class="aprender" style="text-align:center;">
+    <div class="s-pill roxo" style="margin:0 auto 18px;">✦ Estrutura do curso</div>
+    <h2 class="conteudo-titulo" style="margin-bottom:64px;">Como você vai estudar</h2>
+
+    <div class="mods" style="text-align:left;">
+      <div class="mod">
+        <div class="mod-capa" style="background:linear-gradient(135deg,#3a3020 0%,#1a1915 100%);">
+          <div class="mod-circulo">✦</div>
+        </div>
+        <div class="mod-b">
+          <p class="mod-num">01 · Parte 01</p>
+          <h3 class="mod-h">História Ancestral</h3>
+          <p class="mod-p">Akasha no pensamento védico, nos Upanishads e na cosmologia hinduísta — com referências aos textos originais e sua importância cosmológica real.</p>
+          <span class="mod-badge">origem</span>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="mod-capa" style="background:linear-gradient(135deg,#2a2518 0%,#3a3020 100%);">
+          <div class="mod-circulo">✦</div>
+        </div>
+        <div class="mod-b">
+          <p class="mod-num">02 · Parte 02</p>
+          <h3 class="mod-h">A chegada ao Ocidente</h3>
+          <p class="mod-p">Da Sociedade Teosófica ao Profeta Adormecido — como o conceito viajou, se transformou e foi popularizado por Blavatsky, Sinnett e Edgar Cayce.</p>
+          <span class="mod-badge">história</span>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="mod-capa" style="background:linear-gradient(135deg,#2b2c29 0%,#3a3830 100%);">
+          <div class="mod-circulo">✦</div>
+        </div>
+        <div class="mod-b">
+          <p class="mod-num">03 · Parte 03</p>
+          <h3 class="mod-h">O New Age e o reducionismo</h3>
+          <p class="mod-p">Como o movimento New Age transformou um princípio cosmológico complexo em ferramenta de mercado espiritual — e o que se perdeu nessa simplificação.</p>
+          <span class="mod-badge">crítica</span>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="mod-capa" style="background:linear-gradient(135deg,#2b2c29 0%,#3a3830 100%);">
+          <div class="mod-circulo">✦</div>
+        </div>
+        <div class="mod-b">
+          <p class="mod-num">04 · Parte 04</p>
+          <h3 class="mod-h">A prática real</h3>
+          <p class="mod-p">Sintropia, Moksha e o caminho iniciático — o que significa trabalhar com Akasha de forma séria, comprometida e eticamente fundamentada.</p>
+          <span class="mod-badge">fundamento</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É -->
+  <section style="position:relative;overflow:hidden;background:var(--preto);padding:80px 6vw;">
+    <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(43,44,41,.92) 40%,rgba(43,44,41,.6) 100%);pointer-events:none;z-index:1;"></div>
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 80% 50%,rgba(180,120,80,.08) 0%,transparent 60%);pointer-events:none;z-index:1;"></div>
+
+    <div style="position:relative;z-index:2;">
+      <div style="display:flex;justify-content:center;margin-bottom:24px;">
+        <div class="s-pill rosa">✦ para quem é</div>
+      </div>
+
+      <div class="pq-frases-wrap" style="text-align:left;margin-bottom:52px;max-width:72%;">
+        <p style="font-family:var(--fn-heavy);font-weight:900;font-size:1.7rem;color:var(--bege);line-height:1.15;letter-spacing:-.02em;">Menos: "Abra seus registros para canalizar E.T"</p>
+        <p style="font-family:var(--fn-heavy);font-weight:900;font-size:1.7rem;color:var(--laranja-claro);line-height:1.15;letter-spacing:-.02em;">Mais: A história real do que você está invocando.</p>
+        <p style="font-family:var(--fn-heavy);font-weight:300;font-size:1.1rem;color:var(--bege);line-height:1.3;margin-top:12px;">e você com estrutura e seriedade para sustentar essas informações sem soar como um "tilele" das ideias</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px;">
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para quem pratica mas não sabe de onde vieram as ferramentas que usa</div>
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para quem pretende começar a aprender com seriedade</div>
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para quem acha a espiritualidade mainstream rasa demais</div>
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para quem quer referências reais e profundidade</div>
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para quem está cansada de conteúdo de coach espiritual sem embasamento</div>
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para praticantes de ocultismo, paganismo e terapias transpessoais</div>
+        <div style="background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.15);border-radius:14px;padding:14px 24px;font-family:var(--fn-heavy);font-weight:700;font-size:1rem;color:var(--bege);">para quem quer estudar sério sem se comprometer com uma ordem</div>
+      </div>
+
+      <div style="display:flex;justify-content:center;">
+        <a class="btn btn-grad" style="font-size:.86rem;padding:16px 36px;" href="https://pay.hotmart.com/C105912432D" target="_blank">Garantir meu ingresso</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section style="background:var(--bege-claro);padding:60px 6vw;">
+    <div style="display:flex;align-items:center;gap:20px;justify-content:center;margin-bottom:48px;">
+      <div style="flex:1;height:1px;background:rgba(43,44,41,.12);"></div>
+      <div class="s-pill roxo">✦ depoimentos</div>
+      <div style="flex:1;height:1px;background:rgba(43,44,41,.12);"></div>
+    </div>
+    <h2 style="font-family:var(--fn-serif);font-style:italic;font-size:2.3rem;color:var(--preto);text-align:center;margin-bottom:48px;font-weight:700;">O que os alunos estão dizendo</h2>
+
+    <div id="dep-scroll" style="display:flex;gap:20px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;cursor:grab;">
+      <div style="min-width:260px;max-width:280px;flex-shrink:0;scroll-snap-align:start;background:#fff;border:1px solid rgba(43,44,41,.07);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.95rem;color:rgba(43,44,41,.8);line-height:1.7;margin-bottom:28px;">"Sua aula foi um presente. Magnífica do começo ao fim. Além de trazer uma pesquisa muito rica, você conduziu tudo com maestria e compartilhou o conteúdo de uma forma profunda, clara e envolvente."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--laranja),var(--amarelo));flex-shrink:0;"></div>
+          <p style="font-family:var(--fn-heavy);font-weight:700;font-size:.85rem;color:var(--preto);">Fernanda Grizzo</p>
+        </div>
+      </div>
+      <div style="min-width:260px;max-width:280px;flex-shrink:0;scroll-snap-align:start;background:#fff;border:1px solid rgba(43,44,41,.07);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.95rem;color:rgba(43,44,41,.8);line-height:1.7;margin-bottom:28px;">"Você traz profundidade, embasamento e, ao mesmo tempo, uma leveza incrível para temas tão profundos e sensíveis. Sua energia e a forma tão autêntica como você conduz tornam tudo ainda mais especial."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--laranja),var(--amarelo));flex-shrink:0;"></div>
+          <p style="font-family:var(--fn-heavy);font-weight:700;font-size:.85rem;color:var(--preto);">Marina Bellini</p>
+        </div>
+      </div>
+      <div style="min-width:260px;max-width:280px;flex-shrink:0;scroll-snap-align:start;background:#fff;border:1px solid rgba(43,44,41,.07);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.95rem;color:rgba(43,44,41,.8);line-height:1.7;margin-bottom:28px;">"Sua didática é impressionante: você transmite um volume enorme de conhecimento de forma sistemática, inteligente e admirável. Foi muito interessante acompanhar esse processo. Fenomenal, incrível."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--laranja-claro),var(--amarelo));flex-shrink:0;"></div>
+          <p style="font-family:var(--fn-heavy);font-weight:700;font-size:.85rem;color:var(--preto);">Beatriz Conti</p>
+        </div>
+      </div>
+      <div style="min-width:260px;max-width:280px;flex-shrink:0;scroll-snap-align:start;background:#fff;border:1px solid rgba(43,44,41,.07);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.95rem;color:rgba(43,44,41,.8);line-height:1.7;margin-bottom:28px;">"Gostei muito da forma como você conduziu o conteúdo: de um jeito dinâmico, didático e muito envolvente. Fiquei ainda mais grata pela clareza com que você trouxe tudo. Saio muito nutrida e encantada."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--laranja),var(--amarelo-claro));flex-shrink:0;"></div>
+          <p style="font-family:var(--fn-heavy);font-weight:700;font-size:.85rem;color:var(--preto);">Aline Marcondes</p>
+        </div>
+      </div>
+      <div style="min-width:260px;max-width:280px;flex-shrink:0;scroll-snap-align:start;background:#fff;border:1px solid rgba(43,44,41,.07);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.95rem;color:rgba(43,44,41,.8);line-height:1.7;margin-bottom:28px;">"Eu já te acompanho faz um tempo, já sabia que você ia entregar tudo, mas você me surpreendeu. Você é muito didática, deu uma porrada de conhecimento de maneira muito sistemática — muito inteligente e admirável."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--laranja),var(--amarelo));flex-shrink:0;"></div>
+          <p style="font-family:var(--fn-heavy);font-weight:700;font-size:.85rem;color:var(--preto);">Davi Verdino</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;">
+      <div id="dot-0" style="width:28px;height:6px;border-radius:100px;background:var(--laranja);transition:all .3s;"></div>
+      <div id="dot-1" style="width:6px;height:6px;border-radius:50%;background:rgba(43,44,41,.2);transition:all .3s;"></div>
+      <div id="dot-2" style="width:6px;height:6px;border-radius:50%;background:rgba(43,44,41,.2);transition:all .3s;"></div>
+      <div id="dot-3" style="width:6px;height:6px;border-radius:50%;background:rgba(43,44,41,.2);transition:all .3s;"></div>
+      <div id="dot-4" style="width:6px;height:6px;border-radius:50%;background:rgba(43,44,41,.2);transition:all .3s;"></div>
+    </div>
+  </section>
+
+  <script>
+    const ds = document.getElementById('dep-scroll');
+    let isDown=false,startX,scrollLeft;
+    ds.addEventListener('mousedown',e=>{isDown=true;ds.style.cursor='grabbing';startX=e.pageX-ds.offsetLeft;scrollLeft=ds.scrollLeft;});
+    ds.addEventListener('mouseleave',()=>{isDown=false;ds.style.cursor='grab';});
+    ds.addEventListener('mouseup',()=>{isDown=false;ds.style.cursor='grab';});
+    ds.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();ds.scrollLeft=scrollLeft-(e.pageX-ds.offsetLeft-startX)*1.2;});
+    ds.addEventListener('scroll',()=>{
+      const w=ds.scrollWidth-ds.clientWidth;
+      const idx=Math.round((ds.scrollLeft/w)*4);
+      [0,1,2,3,4].forEach(i=>{
+        document.getElementById('dot-'+i).style.width=i===idx?'28px':'6px';
+        document.getElementById('dot-'+i).style.borderRadius=i===idx?'100px':'50%';
+        document.getElementById('dot-'+i).style.background=i===idx?'var(--laranja)':'rgba(43,44,41,.2)';
+      });
+    });
+  </script>
+
+  <!-- PROVA SOCIAL -->
+  <section style="background:linear-gradient(135deg,#2b2c29 0%,#2b2c29 50%,#3a3830 100%);padding:80px 6vw;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:.03;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.75%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');pointer-events:none;"></div>
+    <div style="position:relative;z-index:2;">
+      <p style="font-family:var(--fn-heavy);font-weight:900;font-size:clamp(3.5rem,8vw,5.5rem);color:var(--bege);line-height:1;letter-spacing:-.03em;margin-bottom:8px;" class="prova-num-grande">1.000+</p>
+      <p style="font-family:var(--fn-heavy);font-weight:400;font-size:1.4rem;color:rgba(238,231,223,.85);margin-bottom:8px;" class="prova-desc-grande">alunos ao redor do mundo já passaram pela Escola Travessias</p>
+      <p style="font-family:var(--fn-heavy);font-weight:300;font-size:1.1rem;color:rgba(238,231,223,.45);margin-bottom:60px;" class="prova-comunidade">Uma comunidade de navegantes que buscam espiritualidade com profundidade, responsabilidade social, autonomia e autenticidade.</p>
+      <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;text-align:center;">
+        <div>
+          <p style="font-family:var(--fn-heavy);font-weight:900;font-size:3rem;color:var(--bege);line-height:1;margin-bottom:6px;" class="prova-numero">6</p>
+          <p style="font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,231,223,.4);" class="prova-label">cursos na plataforma</p>
+        </div>
+        <div>
+          <p style="font-family:var(--fn-heavy);font-weight:900;font-size:3rem;color:var(--bege);line-height:1;margin-bottom:6px;" class="prova-numero">8 anos</p>
+          <p style="font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,231,223,.4);" class="prova-label">de pesquisa e prática</p>
+        </div>
+        <div>
+          <p style="font-family:var(--fn-heavy);font-weight:900;font-size:3rem;color:var(--bege);line-height:1;margin-bottom:6px;" class="prova-numero">98%</p>
+          <p style="font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,231,223,.4);" class="prova-label">recomendam</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:var(--bege-claro);padding:80px 6vw;">
+    <div style="display:flex;justify-content:center;margin-bottom:20px;">
+      <div class="s-pill roxo">✦ dúvidas</div>
+    </div>
+    <h2 style="font-family:var(--fn-serif);font-style:italic;font-weight:700;font-size:2.3rem;color:var(--preto);text-align:center;margin-bottom:56px;">Perguntas frequentes</h2>
+
+    <div class="faq-layout" style="display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:start;padding:0 4vw;">
+      <div style="display:flex;flex-direction:column;gap:0;">
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>Preciso ter experiência prévia em ocultismo ou espiritualidade?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">Não. O curso foi pensado para ser acessível a quem está começando e aprofundante para quem já pratica. A linguagem é séria sem ser hermética — você não precisa de vocabulário técnico para acompanhar.</div>
+        </div>
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>O curso me ensina a abrir meus Registros Akáshicos?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">Não — e esse é exatamente o ponto. O curso explica por que esse tipo de promessa não tem base na tradição que originou o conceito, e o que a senda iniciática real propõe no lugar disso.</div>
+        </div>
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>Por que estudar a história de um conceito antes de praticá-lo?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">Porque quem não sabe de onde veio uma ferramenta não consegue usá-la com integridade. Entender a genealogia do conceito — quem criou, quem distorceu e por quê — é o que separa uma prática fundamentada de uma repetição de tendência.</div>
+        </div>
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>O conteúdo é muito acadêmico? Vou conseguir acompanhar?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">O curso tem tom semi-acadêmico: linguagem inteligente e acessível ao mesmo tempo. Todas as referências são explicadas em contexto — você não precisa ter lido Blavatsky ou os Upanishads antes de começar.</div>
+        </div>
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>Quanto tempo tenho acesso ao curso?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">O acesso é vitalício. Você assiste no seu ritmo, quantas vezes quiser.</div>
+        </div>
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>Tem material de apoio além das vídeo aulas?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">Sim. O curso inclui material de apoio em PDF com as referências bibliográficas trabalhadas nas aulas.</div>
+        </div>
+
+        <div class="faq2-item">
+          <button class="faq2-btn" onclick="toggleFaq2(this)">
+            <span>E se eu não gostar do conteúdo?</span>
+            <span class="faq2-seta">↓</span>
+          </button>
+          <div class="faq2-resp">Você tem 7 dias de garantia incondicional. Se por qualquer razão não for o que esperava, basta solicitar o reembolso integral dentro do prazo — sem burocracia.</div>
+        </div>
+
+      </div>
+
+      <!-- CARD CONTATO -->
+      <div class="faq-card-contato" style="background:#fff;border:1px solid rgba(43,44,41,.08);border-radius:20px;padding:28px;position:sticky;top:100px;width:240px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+        <div style="width:44px;height:44px;background:#25D366;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.049-1.107l-.29-.173-2.955.838.838-2.955-.174-.29A7.946 7.946 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+        </div>
+        <h3 style="font-family:var(--fn-heavy);font-weight:700;font-size:.95rem;color:var(--preto);line-height:1.3;margin-bottom:8px;">Ainda ficou com alguma dúvida?</h3>
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.78rem;color:rgba(43,44,41,.5);line-height:1.5;margin-bottom:16px;">Se ainda estiver com dúvidas, nossa equipe está à disposição.</p>
+        <a href="https://wa.me/message/EU4VCDBX7WORH1" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;font-family:var(--fn-heavy);font-weight:700;font-size:.82rem;letter-spacing:.05em;padding:14px 24px;border-radius:100px;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">✦ Fale conosco</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISOR -->
+  <div style="background:var(--bege-claro);padding:0 6vw 48px;">
+    <div style="display:flex;align-items:center;">
+      <div style="flex:1;height:1px;background:rgba(43,44,41,.1);"></div>
+      <span style="font-size:1rem;color:var(--laranja);padding:0 20px;opacity:.5;">✦</span>
+      <div style="flex:1;height:1px;background:rgba(43,44,41,.1);"></div>
+    </div>
+  </div>
+
+  <!-- PREÇO / CTA FINAL -->
+  <section style="background:linear-gradient(160deg,#2b2c29 0%,#2b2c29 50%,#3a3830 100%);padding:80px 6vw;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:.03;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.75%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');pointer-events:none;"></div>
+
+    <div style="position:relative;z-index:2;max-width:720px;margin:0 auto;">
+      <h2 style="font-family:var(--fn-heavy);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--bege);line-height:1;letter-spacing:-.02em;margin-bottom:16px;text-align:center;">Garanta o seu agora</h2>
+
+      <div style="display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:8px;text-align:center;">
+        <span style="font-family:var(--fn-heavy);font-size:1.1rem;color:rgba(238,231,223,.35);text-decoration:line-through;">R$250,00</span>
+        <span style="font-family:var(--fn-heavy);font-weight:900;font-size:clamp(2.5rem,5vw,4rem);color:var(--amarelo-claro);line-height:1;">12x de R$10,33</span>
+      </div>
+      <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.85rem;color:rgba(238,231,223,.45);margin-bottom:40px;text-align:center;">ou R$99,90 à vista</p>
+
+      <!-- TICKET FINAL -->
+      <div style="background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:20px;text-align:left;position:relative;overflow:hidden;max-width:480px;margin-left:auto;margin-right:auto;">
+        <div style="position:absolute;top:0;right:0;background:var(--preto);color:var(--bege);padding:10px 14px;border-bottom-left-radius:12px;font-family:var(--fn-heavy);font-size:.45rem;letter-spacing:.15em;text-transform:uppercase;line-height:1.4;text-align:center;">CURSO<br><span style="font-size:.9rem;font-weight:900;">✦</span></div>
+        <p style="font-family:var(--fn-heavy);font-weight:900;font-size:.9rem;color:var(--preto);margin-bottom:3px;">AKÁSHICOS: BIBLIOTECA ESPIRITUAL</p>
+        <p style="font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(43,44,41,.35);margin-bottom:16px;">ESCOLA TRAVESSIAS · AMANDA AVALON</p>
+        <div style="height:1px;background:rgba(43,44,41,.08);margin-bottom:16px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div>
+            <p style="font-family:var(--fn-heavy);font-size:.44rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(43,44,41,.35);margin-bottom:3px;">DATA</p>
+            <p style="font-family:var(--fn-heavy);font-weight:600;font-size:.75rem;color:var(--preto);">Curso online</p>
+          </div>
+          <div>
+            <p style="font-family:var(--fn-heavy);font-size:.44rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(43,44,41,.35);margin-bottom:3px;">FORMATO</p>
+            <p style="font-family:var(--fn-heavy);font-weight:600;font-size:.75rem;color:var(--preto);">Vídeo Aula</p>
+          </div>
+          <div>
+            <p style="font-family:var(--fn-heavy);font-size:.44rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(43,44,41,.35);margin-bottom:3px;">DURAÇÃO</p>
+            <p style="font-family:var(--fn-heavy);font-weight:600;font-size:.75rem;color:var(--preto);">2h de Conteúdo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTÃO PRINCIPAL -->
+      <a href="https://pay.hotmart.com/C105912432D" target="_blank" style="display:block;background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;font-family:var(--fn-heavy);font-weight:900;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;padding:16px 32px;border-radius:100px;text-decoration:none;margin-bottom:16px;transition:opacity .2s;box-shadow:0 8px 30px rgba(180,120,80,.35);max-width:320px;margin-left:auto;margin-right:auto;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">Garantir meu ingresso</a>
+
+      <!-- O QUE ESTÁ INCLUSO -->
+      <div style="background:rgba(238,231,223,.07);border:1px solid rgba(238,231,223,.12);border-radius:14px;padding:16px 20px;margin:20px auto;text-align:left;max-width:380px;">
+        <p style="font-family:var(--fn-heavy);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja-claro);margin-bottom:10px;">O QUE ESTÁ INCLUSO</p>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:16px;height:16px;background:rgba(180,120,80,.2);border:1px solid rgba(180,120,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--laranja);flex-shrink:0;margin-top:1px;">✓</span>
+            <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.8rem;color:rgba(238,231,223,.8);">Genealogia completa do conceito de Akasha</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:16px;height:16px;background:rgba(180,120,80,.2);border:1px solid rgba(180,120,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--laranja);flex-shrink:0;margin-top:1px;">✓</span>
+            <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.8rem;color:rgba(238,231,223,.8);">Fontes primárias e bibliografia real</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:16px;height:16px;background:rgba(180,120,80,.2);border:1px solid rgba(180,120,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--laranja);flex-shrink:0;margin-top:1px;">✓</span>
+            <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.8rem;color:rgba(238,231,223,.8);">Linha do tempo do Hinduísmo ao New Age</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:16px;height:16px;background:rgba(180,120,80,.2);border:1px solid rgba(180,120,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--laranja);flex-shrink:0;margin-top:1px;">✓</span>
+            <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.8rem;color:rgba(238,231,223,.8);">Análise crítica do mercado espiritual contemporâneo</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:16px;height:16px;background:rgba(180,120,80,.2);border:1px solid rgba(180,120,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--laranja);flex-shrink:0;margin-top:1px;">✓</span>
+            <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.8rem;color:rgba(238,231,223,.8);">O que a tradição iniciática realmente ensina sobre Akasha</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:16px;height:16px;background:rgba(180,120,80,.2);border:1px solid rgba(180,120,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--laranja);flex-shrink:0;margin-top:1px;">✓</span>
+            <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.8rem;color:rgba(238,231,223,.8);">Material de apoio em PDF</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- segundo botão -->
+      <a href="https://pay.hotmart.com/C105912432D" target="_blank" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(238,231,223,.2);color:rgba(238,231,223,.6);font-family:var(--fn-heavy);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:14px 28px;border-radius:100px;text-decoration:none;margin-bottom:32px;transition:all .2s;" onmouseover="this.style.borderColor='rgba(238,231,223,.4)';this.style.color='rgba(238,231,223,.9)'" onmouseout="this.style.borderColor='rgba(238,231,223,.2)';this.style.color='rgba(238,231,223,.6)'">Garantir meu ingresso →</a>
+
+      <!-- WhatsApp -->
+      <p style="font-family:var(--fn-heavy);font-weight:400;font-size:.82rem;color:rgba(238,231,223,.4);margin-bottom:14px;">Ficou com alguma dúvida? Fale com a gente pelo WhatsApp.</p>
+      <a href="https://wa.me/message/EU4VCDBX7WORH1" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--preto);font-family:var(--fn-heavy);font-weight:700;font-size:.82rem;padding:14px 28px;border-radius:100px;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.049-1.107l-.29-.173-2.955.838.838-2.955-.174-.29A7.946 7.946 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+        Falar pelo WhatsApp
+      </a>
+
+      <p style="font-family:var(--fn-heavy);font-size:.9rem;letter-spacing:.04em;color:var(--laranja-claro);margin-top:28px;line-height:1.5;">✦ ✦ ✦<br>Garantia incondicional de 7 dias.<br>Se não gostar, devolvemos 100% do seu investimento — sem perguntas.<br>✦ ✦ ✦</p>
+    </div>
+  </section>
+
+  <!-- FACILITADORA -->
+  <section style="background:var(--bege-claro);padding:80px 6vw;">
+    <div style="display:flex;justify-content:center;margin-bottom:20px;">
+      <div class="s-pill roxo">✦ facilitadora</div>
+    </div>
+    <h2 style="font-family:var(--fn-serif);font-style:italic;font-weight:700;font-size:2.3rem;color:var(--preto);text-align:center;margin-bottom:56px;">Quem sou eu para te guiar?</h2>
+
+    <div class="fac-grid" style="display:grid;grid-template-columns:280px 1fr;gap:60px;align-items:start;max-width:960px;margin:0 auto;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div class="fac-foto" style="width:280px;height:340px;border-radius:20px;overflow:hidden;position:relative;">
+          <img class="fac-foto-img" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;" src="foto.jpg" alt="Amanda Avalon">
+        </div>
+        <p style="font-family:var(--fn-heavy);font-weight:700;font-size:1.4rem;color:var(--preto);text-align:center;">Amanda Avalon</p>
+        <p style="font-family:var(--fn-heavy);font-size:.65rem;color:rgba(43,44,41,.4);text-align:center;letter-spacing:.05em;">Pesquisadora · Terapeuta Transpessoal · Taróloga · Professora de Neopaganismo</p>
+      </div>
+      <div class="fac-bio">
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:14px;color:rgba(43,44,41,.8);line-height:1.8;margin-bottom:16px;">Olá Navegante, me chamo Amanda Avalon. Sou Arquiteta Urbanista especialista em território, permacultura e agrofloresta desde 2016. Também sou pós-graduada em Psicologia e Terapia Integrativa e estou cursando pós-graduação em Mitologia Comparada.</p>
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:14px;color:rgba(43,44,41,.8);line-height:1.8;margin-bottom:16px;">Sempre fui movida pela relação ancestral entre o ser humano e o sagrado e por isso pesquiso, estudo e pratico paganismo desde os 7 anos de idade, e desde 2018 produzo conteúdo sobre Corpo-Território e Sagrado nas redes sociais.</p>
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:14px;color:rgba(43,44,41,.8);line-height:1.8;margin-bottom:16px;">Atuo como Terapeuta Transpessoal, Taróloga, Professora de Neopaganismo e como Comunicadora.</p>
+        <p style="font-family:var(--fn-heavy);font-weight:400;font-size:14px;color:rgba(43,44,41,.8);line-height:1.8;">Meu trabalho reúne espiritualidade, saúde integrativa e consciência sistêmica, com o propósito de apoiar na instrução e no cuidado de pessoas que buscam construir mais sentido para as suas vidas. O meu objetivo é traduzir conhecimentos ocultos de forma séria e acessível, sem cair na armadilha da apropriação cultural, com o intuito de mostrar como o autodesenvolvimento através da espiritualidade pode impulsionar a vida comum, integrando cotidiano e subjetividade para resgatar autonomia, autenticidade e algum equilíbrio nesse mundo em colapso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO FINAL -->
+  <section style="background:var(--preto);padding:100px 6vw;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(180,120,80,.12) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;top:28px;left:0;right:0;overflow:hidden;white-space:nowrap;opacity:.07;">
+      <span style="font-family:var(--fn-heavy);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--bege);animation:marquee 18s linear infinite;display:inline-block;">✦ AKÁSHICOS: BIBLIOTECA ESPIRITUAL &nbsp;&nbsp;&nbsp; ✦ ESCOLA TRAVESSIAS &nbsp;&nbsp;&nbsp; ✦ AMANDA AVALON &nbsp;&nbsp;&nbsp; ✦ AKÁSHICOS: BIBLIOTECA ESPIRITUAL &nbsp;&nbsp;&nbsp; ✦ ESCOLA TRAVESSIAS &nbsp;&nbsp;&nbsp; ✦ AMANDA AVALON &nbsp;&nbsp;&nbsp;</span>
+    </div>
+    <div style="position:absolute;bottom:28px;left:0;right:0;overflow:hidden;white-space:nowrap;opacity:.07;">
+      <span style="font-family:var(--fn-heavy);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--bege);animation:marquee 22s linear infinite reverse;display:inline-block;">✦ AKASHA · VEDANTA · TEOSOFIA · HISTÓRIA &nbsp;&nbsp;&nbsp; ✦ AKASHA · VEDANTA · TEOSOFIA · HISTÓRIA &nbsp;&nbsp;&nbsp;</span>
+    </div>
+    <style>@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style>
+    <div style="position:relative;z-index:2;">
+      <p style="font-family:var(--fn-heavy);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(238,231,223,.25);margin-bottom:24px;">Escola Travessias · Amanda Avalon</p>
+      <h2 style="font-family:var(--fn-heavy);font-weight:900;font-size:clamp(2.8rem,6vw,5.5rem);color:var(--bege);line-height:1;letter-spacing:-.02em;margin-bottom:48px;">Você merece saber de verdade.</h2>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <a href="https://pay.hotmart.com/C105912432D" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--laranja),var(--amarelo));color:#fff;font-family:var(--fn-heavy);font-weight:900;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;padding:18px 40px;border-radius:100px;text-decoration:none;box-shadow:0 8px 30px rgba(180,120,80,.35);transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Garantir meu ingresso</a>
+        <a href="https://wa.me/message/EU4VCDBX7WORH1" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:rgba(238,231,223,.08);border:1px solid rgba(238,231,223,.12);color:rgba(238,231,223,.7);font-family:var(--fn-heavy);font-weight:500;font-size:.88rem;padding:18px 36px;border-radius:100px;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='rgba(238,231,223,.12)'" onmouseout="this.style.background='rgba(238,231,223,.08)'">Falar com o time</a>
+      </div>
+      <p style="font-family:var(--fn-heavy);font-size:.65rem;letter-spacing:.1em;color:rgba(238,231,223,.18);text-transform:uppercase;margin-top:48px;">© 2025 Escola Travessias · Amanda Avalon · Todos os direitos reservados</p>
+    </div>
+  </section>
+
+  <script>
+    function toggleFaq2(btn){btn.classList.toggle('open');}
+  </script>
+</body>
+</html>
